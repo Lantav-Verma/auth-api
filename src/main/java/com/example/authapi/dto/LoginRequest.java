@@ -1,4 +1,13 @@
 package com.example.authapi.dto;
 
-public record LoginRequest(String email,String password) {
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+
+public record LoginRequest(
+        @NotBlank(message = "Email is Required")
+        @Email
+        String email,
+
+        @NotBlank(message = "Password is Required")
+        String password) {
 }
