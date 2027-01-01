@@ -8,6 +8,7 @@ import com.example.authapi.repository.UserRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.HttpStatusCodeException;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.Optional;
@@ -54,6 +55,15 @@ public class AuthService {
         }
 
         return new UserResponse(user.getId(),user.getName(),user.getEmail());
+    }
+    public UserResponse getUser(Long id){
+        Optional<User> optionalUser = repository.findById(id);
+        if(optionalUser.isEmpty()){
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND,"User Not Found");
+        }else{
+            User u = optionalUser.get();
+            return (new UserResponse(u.getId(), u.getName(), u.getEmail()));
+        }
     }
 
 

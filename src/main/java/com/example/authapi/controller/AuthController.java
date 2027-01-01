@@ -6,10 +6,7 @@ import com.example.authapi.dto.UserResponse;
 import com.example.authapi.service.AuthService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RequestMapping("/auth")
 @RestController
@@ -29,6 +26,11 @@ public class AuthController {
     @PostMapping("/login")
     public UserResponse login(@RequestBody LoginRequest req){
         return service.login(req);
+    }
+
+    @GetMapping("/users/{id}")
+    public UserResponse getUser(@PathVariable Long id){
+        return service.getUser(id);
     }
 
 }
